@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AssetArc{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="screen-header">
+        <a href="/" class="logo-link">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="AssetArc Logo" class="logo-image">
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
+
+        <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+            <div class="dropdown">
+                <button class="dropbtn" aria-haspopup="true" aria-expanded="false">CRYPTO</button>
+                <div class="dropdown-content">
+                    {% for asset in crypto_assets %}
+                    <a href="/tracker?type=crypto&amp;asset={{ asset.id }}">{{ asset.icon }} {{ asset.name }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn" aria-haspopup="true" aria-expanded="false">STOCKS</button>
+                <div class="dropdown-content">
+                    {% for asset in stock_assets %}
+                    <a href="/tracker?type=stocks&amp;asset={{ asset.ticker }}">{{ asset.icon }} {{ asset.ticker }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="auth-links">
+                <a href="/login" class="auth-link">Log in</a>
+                <a href="/signup" class="auth-link auth-link-primary">Sign up</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="search-bar-container">
+        <input
+            type="search"
+            id="assetSearch"
+            class="search-bar"
+            placeholder="Search assets (e.g. BTC, Bitcoin, AAPL)..."
+            aria-label="Search assets"
+            autocomplete="off"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="searchResults"
+            aria-autocomplete="list">
+        <ul id="searchResults" class="search-results" role="listbox" aria-label="Search results"></ul>
+    </div>
+
+    <main class="page-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        Crypto prices: CoinGecko (KES). Stock prices: Nasdaq last close (USD, delayed).
+    </footer>
+
+    <script type="application/json" id="asset-search-data">{{ search_assets | tojson }}</script>
+    <script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/search.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

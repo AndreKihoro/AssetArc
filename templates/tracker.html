@@ -1,80 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>AssetArc | Tracker</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <header class="screen-header">
-        <a href="/" class="logo-link">
-            <img src="{{ url_for('static', filename='logo.png') }}" alt="AssetArc Logo" class="logo-image" aria-label="AssetArc logo">
-        </a>
-        <nav class="nav-links">
-            <div class="dropdown">
-                <button class="dropbtn">CRYPTO ↓</button>
-                <div class="dropdown-content">
-                    <a href="/tracker?type=crypto&asset=bitcoin">₿ Bitcoin</a>
-                    <a href="/tracker?type=crypto&asset=ethereum">Ξ Ethereum</a>
-                    <a href="/tracker?type=crypto&asset=cardano">₳ Cardano</a>
-                    <a href="/tracker?type=crypto&asset=solana">◎ Solana</a>
-                    <a href="/tracker?type=crypto&asset=ripple">✕ Ripple</a>
-                    <a href="/tracker?type=crypto&asset=polkadot">● Polkadot</a>
-                    <a href="/tracker?type=crypto&asset=dogecoin">Ð Dogecoin</a>
-                    <a href="/tracker?type=crypto&asset=litecoin">Ł Litecoin</a>
-                    <a href="/tracker?type=crypto&asset=chainlink">🔗 Chainlink</a>
-                    <a href="/tracker?type=crypto&asset=bitcoincash">💰 Bitcoin Cash</a>
-                    <a href="/tracker?type=crypto&asset=binance">⧠ Binance Coin</a>
-                    <a href="/tracker?type=crypto&asset=avalanche">▲ Avalanche</a>
-                    <a href="/tracker?type=crypto&asset=polygon">◆ Polygon</a>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button class="dropbtn">STOCKS ↓</button>
-                <div class="dropdown-content">
-                    <a href="/tracker?type=stocks&asset=AAPL">🍎 Apple</a>
-                    <a href="/tracker?type=stocks&asset=GOOGL">🔍 Google</a>
-                    <a href="/tracker?type=stocks&asset=MSFT">💻 Microsoft</a>
-                    <a href="/tracker?type=stocks&asset=TSLA">⚡ Tesla</a>
-                    <a href="/tracker?type=stocks&asset=NVDA">🎮 NVIDIA</a>
-                </div>
-            </div>
-        </nav>
-    </header>
+{% extends "base.html" %}
 
-    <div class="search-bar-container">
-        <input 
-            type="text" 
-            id="searchInput" 
-            class="search-bar" 
-            placeholder="Search assets..." 
-            aria-label="Search assets">
-        <ul id="searchResults" class="search-results" role="list"></ul>
-    </div>
+{% block title %}AssetArc | {{ asset.name }}{% endblock %}
 
-    <div class="dashboard-card" style="margin-top: 190px;">
+{% block content %}
+<div class="tracker-wrap">
+    <div class="dashboard-card">
         <div class="card-top">
-            <span class="status-indicator"><span class="pulse"></span> LIVE {{ asset_type|upper }}</span>
+            {% if current_price is not none %}
+            <span class="status-indicator"><span class="pulse"></span> LIVE&nbsp;&middot;&nbsp;{{ asset_type | upper }}</span>
+            {% else %}
+            <span class="status-indicator status-unavailable">PRICE UNAVAILABLE</span>
+            {% endif %}
         </div>
 
-        <div class="display-section" style="text-align: center; margin: 2rem 0;">
-            <p style="color: #64748b; font-size: 0.7rem; font-weight: 700;">TOTAL VALUATION</p>
-            <h1 class="balance-text">{{ symbol }}{{ "%.2f"|format(total_value) }}</h1>
+        <div class="display-section">
+            <h2 class="asset-heading">
+                {% if asset_type == 'stocks' %}{{ asset.icon }} {{ asset.name }} ({{ asset.ticker }})
+                {% else %}{{ asset.icon }} {{ asset.name }} ({{ asset.symbol }}){% endif %}
+            </h2>
+            <p class="section-label">TOTAL VALUATION</p>
+            {% if total_value is not none %}
+            <h1 class="balance-text">{{ symbol }}{{ '%.2f' | format(total_value) }}</h1>
+            <p class="unit-price">
+                {{ symbol }}{{ '%.2f' | format(current_price) }} per unit &middot; {{ price_note }}
+            </p>
+            {% if profit_loss is not none %}
             <div class="pnl-badge {{ 'profit' if profit_loss >= 0 else 'loss' }}">
-                {{ '+' if profit_loss >= 0 }}{{ "%.2f"|format(profit_loss) }} {{ symbol }}
+                {{ '+' if profit_loss >= 0 }}{{ '%.2f' | format(profit_loss) }} {{ symbol }}
+                ({{ '+' if profit_loss_pct >= 0 }}{{ '%.2f' | format(profit_loss_pct) }}%)
             </div>
+            {% else %}
+            <p class="pnl-hint">Enter your buy price below to track profit / loss.</p>
+            {% endif %}
+            {% else %}
+            <h1 class="balance-text balance-unavailable">—</h1>
+            <p class="pnl-hint">Live price data is temporarily unavailable. Please try again in a moment.</p>
+            {% endif %}
         </div>
 
-        <form action="/tracker?type={{ asset_type }}" method="POST">
-            <input type="hidden" name="asset_id" value="{{ selected_asset }}">
+        <form action="/tracker" method="GET">
+            <input type="hidden" name="type" value="{{ asset_type }}">
+            <input type="hidden" name="asset" value="{{ asset_key }}">
             <div class="input-group">
-                <label>MODIFY QUANTITY ({{ selected_asset|upper }})</label>
-                <input type="number" step="any" name="qty" value="{{ qty }}">
+                <label for="qty">QUANTITY{% if asset_type == 'stocks' %} ({{ asset.ticker }}){% else %} ({{ asset.symbol }}){% endif %}</label>
+                <input type="number" id="qty" name="qty" step="any" min="0" value="{{ qty_input }}" required>
             </div>
-            <button type="submit" class="sync-btn">UPDATE PORTFOLIO</button>
+            <div class="input-group">
+                <label for="buy_price">BUY PRICE PER UNIT ({{ currency }}, OPTIONAL)</label>
+                <input type="number" id="buy_price" name="buy_price" step="any" min="0" value="{{ buy_price }}" placeholder="e.g. {{ '%.2f' | format(current_price) if current_price is not none else '0.00' }}">
+            </div>
+            <button type="submit" class="sync-btn">UPDATE VALUATION</button>
         </form>
     </div>
-
-    <script src="{{ url_for('static', filename='search.js') }}"></script>
-</body>
-</html>
+</div>
+{% endblock %}

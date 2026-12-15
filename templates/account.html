@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}AssetArc | {{ heading }}{% endblock %}
+
+{% block content %}
+<div class="tracker-wrap">
+    <div class="dashboard-card account-card">
+        <p class="section-label">{{ heading.upper() }}</p>
+        <h1 class="balance-text account-title">Coming soon</h1>
+        <p class="pnl-hint account-text">
+            Accounts are on the roadmap: you'll be able to save your own
+            portfolio, quantities, and buy prices, and pick up right where
+            you left off on any device. That work hasn't started yet —
+            tracking prices above works fine without signing up.
+        </p>
+        <a href="/" class="sync-btn account-link">Back to dashboard</a>
+    </div>
+</div>
+{% endblock %}
