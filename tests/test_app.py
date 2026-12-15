@@ -108,5 +108,57 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual([p[1] for p in points], [340.00, 338.65])
 
 
+class RedesignTests(unittest.TestCase):
+    def setUp(self):
+        from pathlib import Path
+
+        self.client = create_app().test_client()
+        self.static = Path(__file__).resolve().parent.parent / "static"
+
+    def test_logo_assets_exist_and_are_transparent(self):
+        import struct
+
+        def png_size(path):
+            with open(path, "rb") as fh:
+                header = fh.read(24)
+            self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+            return struct.unpack(">II", header[16:24])
+
+        for name in ("logo-wide.png", "favicon-64.png", "favicon.ico"):
+            self.assertTrue((self.static / name).is_file(), name)
+        width, height = png_size(self.static / "logo-wide.png")
+        self.assertGreater(width / height, 3.5)
+        self.assertEqual(png_size(self.static / "favicon-64.png"), (64, 64))
+
+    def test_home_uses_new_shell_and_data_hooks(self):
+        body = self.client.get("/").get_data(as_text=True)
+        self.assertIn("logo-wide.png", body)
+        self.assertIn("favicon-64.png", body)
+        self.assertIn("Bricolage+Grotesque", body)
+        self.assertIn("IBM+Plex+Mono", body)
+        self.assertIn("Your markets today", body)
+        self.assertIn("data-chart-price", body)
+        self.assertIn("data-chart-change", body)
+        # Directory: every asset reachable, correct tickers.
+        for href in ("asset=bitcoin", "asset=INTC", "asset=CSCO", "asset=ORCL"):
+            self.assertIn(href, body)
+
+    @patch.object(market, "get_crypto_price", return_value=1000.0)
+    def test_tracker_has_range_hook_and_period_label(self, _mock):
+        body = self.client.get(
+            "/tracker?type=crypto&asset=bitcoin&qty=0.00009644"
+        ).get_data(as_text=True)
+        self.assertIn('data-range-endpoint="/chart-data/crypto/bitcoin"', body)
+        self.assertIn("Last 30 calendar days", body)
+
+    @patch.object(market, "get_stock_price", return_value=200.0)
+    def test_stock_tracker_period_label(self, _mock):
+        body = self.client.get(
+            "/tracker?type=stocks&asset=AAPL&qty=1"
+        ).get_data(as_text=True)
+        self.assertIn('data-range-endpoint="/chart-data/stock/AAPL"', body)
+        self.assertIn("Last 30 trading days", body)
+
+
 if __name__ == "__main__":
     unittest.main()

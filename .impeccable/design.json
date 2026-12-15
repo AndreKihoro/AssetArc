@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T19:55:13Z",
+  "title": "Design System: AssetArc",
+  "extensions": {
+    "colorMeta": {
+      "canvas": { "role": "neutral", "displayName": "Canvas Green-Black", "canonical": "#070a08", "tonalRamp": ["#222b25", "#37483d", "#4c6655", "#6a9578", "#97b4a1", "#c5d3ca", "#e2e9e4", "#f1f4f2"] },
+      "panel": { "role": "neutral", "displayName": "Panel", "canonical": "#0d120e", "tonalRamp": ["#222a24", "#38473b", "#4d6552", "#6c9374", "#99b39e", "#c6d2c8", "#e3e8e4", "#f1f4f1"] },
+      "panel-raised": { "role": "neutral", "displayName": "Panel Raised", "canonical": "#121a11", "tonalRamp": ["#222c21", "#384a36", "#4d694a", "#6c9966", "#98b795", "#c5d4c4", "#e3e9e2", "#f1f4f0"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#f8f7f1", "tonalRamp": ["#2f2c1e", "#504b30", "#726b40", "#a89d57", "#c1b98a", "#d9d6bf", "#eceadf", "#f5f4ef"] },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#a9b6a7", "tonalRamp": ["#252924", "#3c443b", "#546052", "#778b74", "#a0ad9e", "#c9d0c8", "#e4e7e4", "#f2f3f1"] },
+      "faint": { "role": "neutral", "displayName": "Faint", "canonical": "#7d8a7a", "tonalRamp": ["#252825", "#3e433d", "#565e54", "#7b8778", "#a2aba1", "#cacfc9", "#e5e7e4", "#f2f3f2"] },
+      "sky": { "role": "primary", "displayName": "Sky Accent", "canonical": "#38bdf8", "tonalRamp": ["#0f2f3e", "#13516c", "#14749e", "#0eabf1", "#5ac3f2", "#a6daf2", "#d5ecf6", "#eaf5fa"] },
+      "sky-hover": { "role": "primary", "displayName": "Sky Hover", "canonical": "#7dd3fc", "tonalRamp": ["#0e2f3f", "#12506d", "#1272a0", "#0ba9f4", "#58c1f4", "#a6daf2", "#d4ecf7", "#eaf5fa"] },
+      "sky-ink": { "role": "primary", "displayName": "Sky Ink", "canonical": "#04121c", "tonalRamp": ["#132939", "#1c4664", "#226391", "#248fdb", "#68b0e3", "#aed1ea", "#d8e8f3", "#ecf3f9"] },
+      "profit": { "role": "semantic", "displayName": "Profit Green", "canonical": "#4ade80", "tonalRamp": ["#153822", "#1f6137", "#268d4b", "#2bd469", "#6dde96", "#b0e8c4", "#d9f2e2", "#ecf8f1"] },
+      "loss": { "role": "semantic", "displayName": "Loss Red", "canonical": "#f87171", "tonalRamp": ["#3d0f0f", "#6b1515", "#9d1616", "#ee1111", "#f05c5c", "#f1a7a7", "#f6d5d5", "#faebeb"] },
+      "unavailable-amber": { "role": "semantic", "displayName": "Unavailable Amber", "canonical": "#f0bc55", "tonalRamp": ["#3c2d11", "#684d18", "#976e1b", "#e6a119", "#eabc61", "#eed7aa", "#f5ead6", "#f9f5eb"] },
+      "border": { "role": "neutral", "displayName": "Hairline Border", "canonical": "rgba(248, 247, 241, 0.08)", "tonalRamp": ["#222b25", "#37483d", "#4c6655", "#6a9578", "#97b4a1", "#c5d3ca", "#e2e9e4", "#f1f4f2"] },
+      "border-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "rgba(248, 247, 241, 0.16)", "tonalRamp": ["#222b25", "#37483d", "#4c6655", "#6a9578", "#97b4a1", "#c5d3ca", "#e2e9e4", "#f1f4f2"] },
+      "chart-teal": { "role": "chart", "displayName": "Chart Teal", "canonical": "#5eead4", "tonalRamp": ["#133a34", "#1b6459", "#209280", "#22ddc0", "#67e5d1", "#adebe1", "#d8f3ef", "#ecf9f7"] },
+      "chart-rose": { "role": "chart", "displayName": "Chart Rose", "canonical": "#fb7185", "tonalRamp": ["#3e0e15", "#6d1320", "#9f1327", "#f30c2e", "#f3586f", "#f2a6b1", "#f7d4d9", "#faeaed"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles only (\"Your markets today\"), Bricolage Grotesque 700 with balanced wrapping." },
+      "headline": { "displayName": "Headline", "purpose": "The \"All assets\" directory heading." },
+      "title": { "displayName": "Title", "purpose": "Tracker asset heading (\"Bitcoin (BTC)\")." },
+      "body": { "displayName": "Body", "purpose": "Page subtitles at 62ch measure, card hints, and the unavailable-state explainer." },
+      "label": { "displayName": "Label", "purpose": "Functional mono data and form labels: nav buttons, chart titles, form labels, range-stat terms, footer." },
+      "price": { "displayName": "Price", "purpose": "Latest price on each chart card, tabular IBM Plex Mono." }
+    },
+    "shadows": [
+      { "name": "dropdown", "value": "0 24px 50px rgba(0, 0, 0, 0.55)", "purpose": "The CRYPTO/STOCKS dropdown panel only; the sole drop shadow in the system." },
+      { "name": "focus-ring", "value": "0 0 0 3px rgba(56, 189, 248, 0.18)", "purpose": "Focus state inside search and tracker inputs, paired with a sky border." }
+    ],
+    "motion": [
+      { "name": "page-in", "value": "pageIn 0.5s ease both (opacity 0, translateY(8px) -> none)", "purpose": "Single entrance on page-main per load." },
+      { "name": "fade-scale-in", "value": "fadeScaleIn 0.22s ease both (scale 0.98 + translateY(3px))", "purpose": "Dropdown menu opening." },
+      { "name": "slide-down", "value": "slideDown 0.18s-0.2s ease both (translateY(-6px))", "purpose": "Search results list and mobile nav panel." },
+      { "name": "pulse", "value": "blink 2s infinite (opacity 1 -> 0.25 -> 1)", "purpose": "LIVE status dot on the tracker card." },
+      { "name": "press", "value": "transition transform 0.15s ease; active translateY(1px) (buttons) / translateY(1px) scale(0.995) (submit)", "purpose": "Tactile press on pills and the primary submit." },
+      { "name": "chart-draw", "value": "Chart.js animation duration 700ms", "purpose": "Line draw on home chart cards." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: all animation/transition durations 0.01ms !important", "purpose": "Global kill switch shipped in style.css." }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "1100px" },
+      { "name": "md", "value": "900px" },
+      { "name": "sm", "value": "480px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-width sky pill submit (tracker Update valuation; account/404 Back to dashboard at auto width).",
+      "html": "<button class=\"ds-btn-primary\">UPDATE VALUATION</button>",
+      "css": ".ds-btn-primary { background: #38bdf8; color: #04121c; border: none; border-radius: 999px; padding: 16px; min-height: 52px; width: 100%; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s ease, transform 0.15s ease; } .ds-btn-primary:hover { background: #7dd3fc; } .ds-btn-primary:active { transform: translateY(1px) scale(0.995); } .ds-btn-primary:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Auth Primary Pill",
+      "kind": "button",
+      "refersTo": "button-auth-primary",
+      "description": "Header Sign up pill; Log in is the transparent outline sibling.",
+      "html": "<a class=\"ds-auth-primary\" href=\"#\">Sign up</a>",
+      "css": ".ds-auth-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1px solid #38bdf8; background: #38bdf8; color: #04121c; font-family: Inter, system-ui, sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease; } .ds-auth-primary:hover { background: #7dd3fc; color: #04121c; } .ds-auth-primary:active { transform: translateY(1px); } .ds-auth-primary:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Fixed search field under the header with sky focus ring; results list below at 8-item cap.",
+      "html": "<input class=\"ds-search\" type=\"search\" placeholder=\"Search assets (e.g. BTC, Bitcoin, AAPL)...\" aria-label=\"Search assets\">",
+      "css": ".ds-search { width: 100%; background: #0d120e; border: 1px solid rgba(248, 247, 241, 0.16); border-radius: 12px; padding: 13px 16px; color: #f8f7f1; font-family: Inter, system-ui, sans-serif; font-size: 0.95rem; outline: none; caret-color: #38bdf8; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-search::placeholder { color: #7d8a7a; } .ds-search:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); } .ds-search:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tracker Form Input",
+      "kind": "input",
+      "refersTo": "input-form",
+      "description": "Canvas-filled mono tabular field with uppercase mono label above.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-qty\">QUANTITY (BTC)</label><input class=\"ds-field\" id=\"ds-qty\" type=\"number\" step=\"any\" min=\"0\">",
+      "css": ".ds-field-label { display: block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; color: #a9b6a7; } .ds-field { width: 100%; background: #070a08; border: 1px solid rgba(248, 247, 241, 0.16); border-radius: 12px; color: #f8f7f1; margin-top: 8px; padding: 14px 16px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1rem; font-variant-numeric: tabular-nums; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-field:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); } .ds-field:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Chart Card",
+      "kind": "card",
+      "refersTo": "chart-card",
+      "description": "Signature home card: mono title, latest price + period-change pill, canvas, dated coverage range. Series colour varies per asset.",
+      "html": "<section class=\"ds-chart-card\"><h3 class=\"ds-chart-title\"><a class=\"ds-chart-link\" href=\"#\">Bitcoin</a></h3><div class=\"ds-chart-row\"><span class=\"ds-chart-price\">KSh 12,345,678.00</span><span class=\"ds-badge-profit\">+2.34%</span></div><div class=\"ds-chart-canvas\"></div><p class=\"ds-chart-range\">Nov 18 – Dec 15 2026</p></section>",
+      "css": ".ds-chart-card { background: #0d120e; border: 1px solid rgba(248, 247, 241, 0.08); border-radius: 20px; padding: 1.4rem 1.5rem 1.2rem; height: 390px; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease; } .ds-chart-card:hover { transform: translateY(-2px); border-color: rgba(248, 247, 241, 0.16); } .ds-chart-title { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; } .ds-chart-link { color: #a9b6a7; text-decoration: none; padding-bottom: 2px; transition: color 0.2s ease; } .ds-chart-link:hover { color: #38bdf8; } .ds-chart-link:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; } .ds-chart-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0.65rem 0 0.9rem; min-height: 1.7rem; } .ds-chart-price { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: #f8f7f1; } .ds-badge-profit { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: 4px 10px; border-radius: 999px; white-space: nowrap; background: rgba(74, 222, 128, 0.12); color: #4ade80; } .ds-chart-canvas { flex: 1; min-height: 0; border-bottom: 2px solid #38bdf8; background: linear-gradient(to top, rgba(56, 189, 248, 0.1), transparent); } .ds-chart-range { font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #7d8a7a; font-size: 0.74rem; margin: 0.7rem 0 0; text-align: right; }"
+    },
+    {
+      "name": "Dashboard Card",
+      "kind": "card",
+      "refersTo": "dashboard-card",
+      "description": "Tracker/account/404 shell: LIVE status, display balance, unit price, P/L pill.",
+      "html": "<div class=\"ds-dashboard-card\"><span class=\"ds-status\"><span class=\"ds-pulse\"></span>LIVE · CRYPTO</span><p class=\"ds-balance\">KSh 1,234,567.89</p><p class=\"ds-unit\">KSh 12,345.00 per unit · CoinGecko, KES</p><span class=\"ds-badge-profit-lg\">+123.45 KSh (+1.23%)</span></div>",
+      "css": ".ds-dashboard-card { background: #0d120e; border: 1px solid rgba(248, 247, 241, 0.08); border-radius: 24px; padding: 2.2rem 2rem; width: min(560px, calc(100vw - 2rem)); font-family: Inter, system-ui, sans-serif; } .ds-status { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); padding: 6px 12px; border-radius: 999px; } .ds-pulse { width: 6px; height: 6px; background: #38bdf8; border-radius: 50%; display: inline-block; margin-right: 7px; vertical-align: 1px; } .ds-balance { font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: clamp(2.6rem, 9vw, 4rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: #f8f7f1; margin: 0.4rem 0; } .ds-unit { font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #a9b6a7; font-size: 0.85rem; font-variant-numeric: tabular-nums; } .ds-badge-profit-lg { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; background: rgba(74, 222, 128, 0.12); color: #4ade80; }"
+    },
+    {
+      "name": "P/L and Change Badges",
+      "kind": "chip",
+      "refersTo": "badge-profit",
+      "description": "Profit/loss semantic pills; the loss variant swaps to #f87171 on a 12% red tint.",
+      "html": "<span class=\"ds-badge-profit\">+2.34%</span> <span class=\"ds-badge-loss\">-1.20%</span>",
+      "css": ".ds-badge-profit { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; background: rgba(74, 222, 128, 0.12); color: #4ade80; } .ds-badge-loss { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; background: rgba(248, 113, 113, 0.12); color: #f87171; }"
+    },
+    {
+      "name": "Quick Link Pill",
+      "kind": "chip",
+      "refersTo": "quick-link",
+      "description": "Tracker sibling-asset pill; sky on hover/focus.",
+      "html": "<a class=\"ds-quick-link\" href=\"#\">ETH</a>",
+      "css": ".ds-quick-link { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.8rem; font-weight: 600; color: #a9b6a7; text-decoration: none; border: 1px solid rgba(248, 247, 241, 0.16); border-radius: 999px; padding: 9px 14px; min-height: 44px; display: inline-flex; align-items: center; transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease; } .ds-quick-link:hover { color: #38bdf8; border-color: #38bdf8; background: rgba(56, 189, 248, 0.08); } .ds-quick-link:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; } .ds-quick-link:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Nav Dropdown",
+      "kind": "nav",
+      "refersTo": "button-auth-primary",
+      "description": "CRYPTO/STOCKS mono buttons opening the multi-column asset menu with the system's one shadow.",
+      "html": "<div class=\"ds-nav\"><button class=\"ds-nav-btn\">CRYPTO</button><div class=\"ds-dropdown\"><a href=\"#\">Bitcoin</a><a href=\"#\">Ethereum</a></div></div>",
+      "css": ".ds-nav { position: relative; display: inline-block; } .ds-nav-btn { background: transparent; color: #a9b6a7; border: none; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; cursor: pointer; padding: 24px 0; min-height: 44px; transition: color 0.2s ease; } .ds-nav-btn:hover { color: #38bdf8; } .ds-nav-btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; } .ds-dropdown { position: absolute; top: 60px; left: 0; background: rgba(13, 18, 14, 0.97); min-width: 440px; border: 1px solid rgba(248, 247, 241, 0.16); border-radius: 16px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55); padding: 10px; display: grid; grid-template-columns: repeat(4, auto); gap: 2px 8px; } .ds-dropdown a { color: #f8f7f1; padding: 8px 10px; text-decoration: none; font-size: 0.88rem; border-radius: 8px; white-space: nowrap; } .ds-dropdown a:hover, .ds-dropdown a:focus-visible { background: rgba(56, 189, 248, 0.12); color: #38bdf8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Broadsheet Data Desk",
+    "overview": "AssetArc is a finance dashboard set like a data desk: a green-black canvas, off-white ink, and one sky accent, on which every number is labelled with its period and source. The first viewport is the product working — the wide logo lockup and CRYPTO / STOCKS menus in a fixed 72px header, search directly below, then the page heading and the first live chart cards, each carrying its latest price and period change. There is no marketing hero and no decorative imagery; the charts, the directory of all 40 tracked assets, and the tracker valuation are the page.\n\nThe system refuses the generic glassmorphism SaaS template: no purple or indigo gradients, no bento grid, no stock placeholder copy (per CLAUDE.md). Honesty is a visual feature — delayed stock closes are labelled as such, an unavailable price reads \"PRICE UNAVAILABLE\" with an em dash instead of a flattering invented number, and profit/loss appears only when a buy price was supplied.",
+    "keyCharacteristics": [
+      "Green-black canvas (#070a08) with tonal panels, off-white ink, and sky (#38bdf8) as the only interactive accent.",
+      "Bricolage Grotesque for display headings and the tracker balance; IBM Plex Mono, tabular, for every price, ticker, period label, and form label; Inter for body copy.",
+      "Every chart card and tracker range row carries its real coverage dates (e.g. \"Nov 18 – Dec 15 2025\", \"Last 30 trading days · Dec 1 – Dec 15, 2025\").",
+      "Flat tonal layering with hairline borders; a single dropdown shadow is the only drop shadow in the system.",
+      "Wide logo lockup (static/logo-wide.png, 46px tall in the header, 36px at ≤900px) with the sky-blue second \"A\"; the original logo is preserved untouched."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Sky is the sole interactive accent: if it is coloured sky, it can be clicked, focused, or is live. Profit, loss, and amber carry data meaning only and never chrome.", "section": "colors" },
+      { "name": "The Labelled Number Rule", "body": "No bare numbers: every price and change is paired with its currency symbol and its coverage period (chart-card date range, tracker \"Last 30 calendar/trading days · dates\"), and a missing value renders as an em dash or \"No data available\", never as zero or a placeholder figure.", "section": "colors" }
+    ],
+    "dos": [
+      "Do keep sky (#38bdf8) as the only interactive accent, with Sky Hover (#7dd3fc) on hover and Sky Ink (#04121c) for text on sky.",
+      "Do label every number: currency symbol plus coverage period on chart cards, the tracker's unit-price source note and dated range row, and \"USD last close\" in the directory heading.",
+      "Do show unavailable data honestly — em dash, \"PRICE UNAVAILABLE\", \"No data available\" — and show profit/loss only when a buy price was supplied.",
+      "Do set every price, ticker, change, and axis value in IBM Plex Mono with tabular figures; reserve Bricolage Grotesque for page titles, the directory headline, the asset heading, and the tracker balance.",
+      "Do keep surfaces flat on the green-black canvas: Panel (#0d120e) cards, 1px hairlines at 8%/16% ink, pill actions, and the single dropdown shadow.",
+      "Do keep targets at least 44px tall (52px for the primary submit) and visible focus on sky via the 3px ring or the 2px :focus-visible outline.",
+      "Do respect prefers-reduced-motion — the shipped stylesheet collapses all animation and transition durations."
+    ],
+    "donts": [
+      "Don't introduce purple/indigo gradients, glassmorphism cards, or generic SaaS bento layouts; no decorative imagery carries this product.",
+      "Don't use profit green, loss red, or unavailable amber for buttons, links, or decoration — they are data semantics only.",
+      "Don't invent, round away, or placeholder a price, change, or P/L figure; an empty series hides the range block and empties the change pill.",
+      "Don't set data text in Inter or Bricolage, and don't set the big display/balance numerals in mono — the type roles are the hierarchy.",
+      "Don't add drop shadows beyond the dropdown's 0 24px 50px rgba(0, 0, 0, 0.55); depth comes from tonal steps and hairlines.",
+      "Don't recolour or replace the wide logo lockup; derive from static/logo-wide.png and preserve the original logo."
+    ]
+  }
+}

@@ -14,15 +14,15 @@ HOME_CHARTS = [
     {"canvas_id": "chart-bitcoin", "title": "Crypto (Bitcoin)", "kind": "crypto",
      "key": "bitcoin", "color": "#38bdf8", "currency": "KES"},
     {"canvas_id": "chart-ethereum", "title": "Crypto (Ethereum)", "kind": "crypto",
-     "key": "ethereum", "color": "#8b5cf6", "currency": "KES"},
+     "key": "ethereum", "color": "#f8f7f1", "currency": "KES"},
     {"canvas_id": "chart-aapl", "title": "Stocks (AAPL)", "kind": "stock",
-     "key": "AAPL", "color": "#10b981", "currency": "USD"},
+     "key": "AAPL", "color": "#4ade80", "currency": "USD"},
     {"canvas_id": "chart-googl", "title": "Stocks (GOOGL)", "kind": "stock",
-     "key": "GOOGL", "color": "#f59e0b", "currency": "USD"},
+     "key": "GOOGL", "color": "#f0bc55", "currency": "USD"},
     {"canvas_id": "chart-msft", "title": "Stocks (MSFT)", "kind": "stock",
-     "key": "MSFT", "color": "#06b6d4", "currency": "USD"},
+     "key": "MSFT", "color": "#5eead4", "currency": "USD"},
     {"canvas_id": "chart-tsla", "title": "Stocks (TSLA)", "kind": "stock",
-     "key": "TSLA", "color": "#ec4899", "currency": "USD"},
+     "key": "TSLA", "color": "#fb7185", "currency": "USD"},
 ]
 
 

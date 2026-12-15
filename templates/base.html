@@ -3,14 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070a08">
     <title>{% block title %}AssetArc{% endblock %}</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ url_for('static', filename='favicon-64.png') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
     <header class="screen-header">
-        <a href="/" class="logo-link">
-            <img src="{{ url_for('static', filename='logo.png') }}" alt="AssetArc Logo" class="logo-image">
+        <a href="/" class="logo-link" aria-label="AssetArc home">
+            <img src="{{ url_for('static', filename='logo-wide.png') }}" alt="AssetArc" class="logo-image">
         </a>
 
         <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
@@ -20,7 +26,7 @@
                 <button class="dropbtn" aria-haspopup="true" aria-expanded="false">CRYPTO</button>
                 <div class="dropdown-content">
                     {% for asset in crypto_assets %}
-                    <a href="/tracker?type=crypto&amp;asset={{ asset.id }}">{{ asset.icon }} {{ asset.name }}</a>
+                    <a href="/tracker?type=crypto&amp;asset={{ asset.id }}">{{ asset.name }}</a>
                     {% endfor %}
                 </div>
             </div>
@@ -28,7 +34,7 @@
                 <button class="dropbtn" aria-haspopup="true" aria-expanded="false">STOCKS</button>
                 <div class="dropdown-content">
                     {% for asset in stock_assets %}
-                    <a href="/tracker?type=stocks&amp;asset={{ asset.ticker }}">{{ asset.icon }} {{ asset.ticker }}</a>
+                    <a href="/tracker?type=stocks&amp;asset={{ asset.ticker }}">{{ asset.ticker }}</a>
                     {% endfor %}
                 </div>
             </div>

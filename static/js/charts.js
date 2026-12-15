@@ -1,6 +1,7 @@
 /* Generic chart loader for the home page.
-   Every canvas declares its data via data-* attributes in home.html;
-   this file just fetches the endpoint and draws a line chart. */
+   Each canvas declares its endpoint via data-* attributes in home.html.
+   On load it also fills the card's latest price and period change
+   from the same fetched series. */
 (function () {
     var SYMBOLS = { KES: 'KSh', USD: '$' };
 
@@ -15,13 +16,37 @@
         });
     }
 
+    function formatPrice(value) {
+        return value.toLocaleString(undefined, {
+            minimumFractionDigits: 2, maximumFractionDigits: 2
+        });
+    }
+
     function rangeLabel(prices) {
         if (!prices.length) return 'No data available';
         var first = new Date(prices[0][0]);
         var last = new Date(prices[prices.length - 1][0]);
-        var opts = { month: 'short', day: 'numeric' };
         var range = formatDate(prices[0][0]) + ' – ' + formatDate(prices[prices.length - 1][0]);
         return range + (first.getFullYear() === last.getFullYear() ? ' ' + last.getFullYear() : '');
+    }
+
+    function fillCardData(canvas, prices, symbol) {
+        var card = canvas.parentElement;
+        var priceEl = card.querySelector('[data-chart-price]');
+        var changeEl = card.querySelector('[data-chart-change]');
+        if (!prices.length) {
+            if (priceEl) priceEl.textContent = '—';
+            if (changeEl) changeEl.textContent = '';
+            return;
+        }
+        var first = prices[0][1];
+        var last = prices[prices.length - 1][1];
+        if (priceEl) priceEl.textContent = symbol + formatPrice(last);
+        if (changeEl && first) {
+            var pct = (last - first) / first * 100;
+            changeEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+            changeEl.classList.add(pct >= 0 ? 'profit' : 'loss');
+        }
     }
 
     function loadChart(canvas) {
@@ -37,6 +62,7 @@
             .then(function (data) {
                 var prices = data.prices || [];
                 if (rangeEl) rangeEl.textContent = rangeLabel(prices);
+                fillCardData(canvas, prices, symbol);
                 if (!prices.length || typeof Chart === 'undefined') return;
 
                 new Chart(canvas.getContext('2d'), {
@@ -61,13 +87,11 @@
                         maintainAspectRatio: false,
                         interaction: { intersect: false, mode: 'index' },
                         plugins: {
-                            legend: { labels: { color: '#94a3b8' } },
+                            legend: { labels: { color: '#a9b6a7', font: { family: "'IBM Plex Mono', monospace" } } },
                             tooltip: {
                                 callbacks: {
                                     label: function (ctx) {
-                                        return ' ' + symbol + ctx.parsed.y.toLocaleString(undefined, {
-                                            minimumFractionDigits: 2, maximumFractionDigits: 2
-                                        });
+                                        return ' ' + symbol + formatPrice(ctx.parsed.y);
                                     }
                                 }
                             }
@@ -75,14 +99,19 @@
                         scales: {
                             y: {
                                 ticks: {
-                                    color: '#64748b',
-                                    callback: function (value) { return symbol + value.toLocaleString(); }
+                                    color: '#7d8a7a',
+                                    font: { family: "'IBM Plex Mono', monospace", size: 10 },
+                                    callback: function (value) { return symbol + Number(value).toLocaleString(); }
                                 },
-                                grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                                grid: { color: 'rgba(248, 247, 241, 0.05)' }
                             },
                             x: {
-                                ticks: { color: '#64748b', maxTicksLimit: 6 },
-                                grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                                ticks: {
+                                    color: '#7d8a7a',
+                                    font: { family: "'IBM Plex Mono', monospace", size: 10 },
+                                    maxTicksLimit: 6
+                                },
+                                grid: { color: 'rgba(248, 247, 241, 0.05)' }
                             }
                         },
                         animation: { duration: 700 }
@@ -92,6 +121,7 @@
             .catch(function (error) {
                 console.error('Chart failed to load (' + endpoint + '):', error);
                 if (rangeEl) rangeEl.textContent = 'No data available';
+                fillCardData(canvas, [], symbol);
             });
     }
 

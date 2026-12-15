@@ -7,20 +7,20 @@
     <div class="dashboard-card">
         <div class="card-top">
             {% if current_price is not none %}
-            <span class="status-indicator"><span class="pulse"></span> LIVE&nbsp;&middot;&nbsp;{{ asset_type | upper }}</span>
+            <span class="status-indicator"><span class="pulse"></span>LIVE&nbsp;&middot;&nbsp;{{ asset_type | upper }}</span>
             {% else %}
             <span class="status-indicator status-unavailable">PRICE UNAVAILABLE</span>
             {% endif %}
         </div>
 
         <div class="display-section">
-            <h2 class="asset-heading">
-                {% if asset_type == 'stocks' %}{{ asset.icon }} {{ asset.name }} ({{ asset.ticker }})
-                {% else %}{{ asset.icon }} {{ asset.name }} ({{ asset.symbol }}){% endif %}
-            </h2>
+            <h1 class="asset-heading">
+                {% if asset_type == 'stocks' %}{{ asset.name }} ({{ asset.ticker }})
+                {% else %}{{ asset.name }} ({{ asset.symbol }}){% endif %}
+            </h1>
             <p class="section-label">TOTAL VALUATION</p>
             {% if total_value is not none %}
-            <h1 class="balance-text">{{ symbol }}{{ '%.2f' | format(total_value) }}</h1>
+            <p class="balance-text">{{ symbol }}{{ '%.2f' | format(total_value) }}</p>
             <p class="unit-price">
                 {{ symbol }}{{ '%.2f' | format(current_price) }} per unit &middot; {{ price_note }}
             </p>
@@ -33,10 +33,37 @@
             <p class="pnl-hint">Enter your buy price below to track profit / loss.</p>
             {% endif %}
             {% else %}
-            <h1 class="balance-text balance-unavailable">—</h1>
+            <p class="balance-text balance-unavailable">—</p>
             <p class="pnl-hint">Live price data is temporarily unavailable. Please try again in a moment.</p>
             {% endif %}
         </div>
+
+        {% if current_price is not none %}
+        <section
+            class="range-stats"
+            data-range-endpoint="/chart-data/{{ 'stock' if asset_type == 'stocks' else 'crypto' }}/{{ asset_key }}"
+            data-range-currency="{{ symbol }}"
+            aria-label="Price range">
+            <p class="range-period">
+                {% if asset_type == 'stocks' %}Last 30 trading days{% else %}Last 30 calendar days{% endif %}
+                <span data-range-dates></span>
+            </p>
+            <dl class="range-grid">
+                <div class="range-stat">
+                    <dt>Low</dt>
+                    <dd data-range-low>—</dd>
+                </div>
+                <div class="range-stat">
+                    <dt>High</dt>
+                    <dd data-range-high>—</dd>
+                </div>
+                <div class="range-stat">
+                    <dt>Change</dt>
+                    <dd data-range-change>—</dd>
+                </div>
+            </dl>
+        </section>
+        {% endif %}
 
         <form action="/tracker" method="GET">
             <input type="hidden" name="type" value="{{ asset_type }}">
@@ -49,8 +76,27 @@
                 <label for="buy_price">BUY PRICE PER UNIT ({{ currency }}, OPTIONAL)</label>
                 <input type="number" id="buy_price" name="buy_price" step="any" min="0" value="{{ buy_price }}" placeholder="e.g. {{ '%.2f' | format(current_price) if current_price is not none else '0.00' }}">
             </div>
-            <button type="submit" class="sync-btn">UPDATE VALUATION</button>
+            <button type="submit" class="sync-btn">Update valuation</button>
         </form>
+
+        <nav class="quick-links" aria-label="More {{ asset_type }}">
+            <h3>More {{ 'stocks' if asset_type == 'stocks' else 'crypto' }}</h3>
+            <div class="quick-links-row">
+                {% if asset_type == 'stocks' %}
+                    {% for item in stock_assets[:6] %}
+                    <a class="quick-link" href="/tracker?type=stocks&amp;asset={{ item.ticker }}">{{ item.ticker }}</a>
+                    {% endfor %}
+                {% else %}
+                    {% for item in crypto_assets[:6] %}
+                    <a class="quick-link" href="/tracker?type=crypto&amp;asset={{ item.id }}">{{ item.symbol }}</a>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </nav>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tracker.js') }}"></script>
 {% endblock %}

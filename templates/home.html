@@ -7,12 +7,25 @@
 {% endblock %}
 
 {% block content %}
+<div class="page-head">
+    <h1 class="page-title">Your markets today</h1>
+    <p class="page-sub">
+        Live crypto prices in Kenyan shillings and US stock closes, in one
+        place. Crypto via <span class="mono">CoinGecko</span>, stocks via
+        <span class="mono">Nasdaq</span> last close.
+    </p>
+</div>
+
 <div class="home-content">
     {% for chart in charts %}
     <section class="chart-container" aria-label="{{ chart.title }}">
         <h3>
             <a class="chart-title-link" href="/tracker?type={{ 'crypto' if chart.kind == 'crypto' else 'stocks' }}&amp;asset={{ chart.key }}">{{ chart.title }}</a>
         </h3>
+        <div class="chart-data-row">
+            <span class="chart-price" data-chart-price>—</span>
+            <span class="chart-change" data-chart-change></span>
+        </div>
         <canvas
             id="{{ chart.canvas_id }}"
             data-chart-endpoint="/chart-data/{{ chart.kind }}/{{ chart.key }}"
@@ -23,6 +36,31 @@
     </section>
     {% endfor %}
 </div>
+
+<section class="directory" aria-label="All assets">
+    <div class="directory-inner">
+        <h2>All assets</h2>
+        <p class="directory-sub">Every tracked market, one tap away. Open an asset to value what you hold.</p>
+        <div class="directory-grid">
+            <div class="directory-group">
+                <h3>Crypto · KES</h3>
+                <ul class="directory-links">
+                    {% for asset in crypto_assets %}
+                    <li><a href="/tracker?type=crypto&amp;asset={{ asset.id }}"><span class="ticker">{{ asset.symbol }}</span>{{ asset.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="directory-group">
+                <h3>Stocks · USD last close</h3>
+                <ul class="directory-links">
+                    {% for asset in stock_assets %}
+                    <li><a href="/tracker?type=stocks&amp;asset={{ asset.ticker }}"><span class="ticker">{{ asset.ticker }}</span>{{ asset.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
 
 {% block scripts %}
